@@ -1,6 +1,7 @@
 'use strict';
 
-const IS_HTTP = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+const IS_STATIC_HOST = window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io');
+const IS_HTTP = !IS_STATIC_HOST && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
 const HAS_BASE_ROOT = Boolean(document.querySelector('base[href="/"]'));
 const IN_PRODUCTS_DIR = /\/products\//i.test(window.location.pathname);
 const ASSET_PREFIX = IN_PRODUCTS_DIR && !HAS_BASE_ROOT ? '../' : '';

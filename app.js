@@ -86,7 +86,8 @@ const FALLBACK_PRODUCTS = [
 ];
 
 let PRODUCTS = [...FALLBACK_PRODUCTS];
-const IS_HTTP_ORIGIN = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+const IS_STATIC_HOST = window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io');
+const IS_HTTP_ORIGIN = !IS_STATIC_HOST && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
 let HAS_LIVE_API = false;
 
 function getProductUrl(slugOrId) {
@@ -291,7 +292,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     preloader.classList.add('hidden');
     document.body.classList.add('loaded');
-  }, 850);
+  }, 180);
 });
 
 /* ==========================================================================

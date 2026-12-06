@@ -1,6 +1,7 @@
 'use strict';
 
-const IS_HTTP = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+const IS_STATIC_HOST = window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io');
+const IS_HTTP = !IS_STATIC_HOST && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
 let USE_SERVER_API = IS_HTTP;
 
 const OFFLINE_ZONES = [
