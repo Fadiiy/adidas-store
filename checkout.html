@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout &amp; Order Tracking | adidas Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    <p>256-BIT ENCRYPTED CHECKOUT &nbsp;•&nbsp; SERVER-VERIFIED PRICING &amp; INVENTORY</p>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Adidas Home">
+        <svg class="adidas-svg" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="10,38 20,38 14,26 4,32" fill="currentColor" />
+          <polygon points="24,38 34,38 23,16 13,22" fill="currentColor" />
+          <polygon points="38,38 48,38 32,6 22,12" fill="currentColor" />
+        </svg>
+        <span class="brand-text">adidas</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Continue Shopping</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section-container checkout-main">
+    <div class="checkout-grid" id="checkoutView">
+      <section class="checkout-form-card">
+        <h1 class="pdp-title">SECURE CHECKOUT</h1>
+        <p class="account-sub" id="checkoutAuthStatus">Guest &amp; adiClub checkout supported. All totals are recalculated server-side.</p>
+
+        <form id="checkoutForm" class="auth-form">
+          <div class="checkout-row-2">
+            <div class="auth-field">
+              <label for="cName">Full Name</label>
+              <input id="cName" name="customerName" required minlength="2" maxlength="80" placeholder="Alex Runner" />
+            </div>
+            <div class="auth-field">
+              <label for="cPhone">Phone Number</label>
+              <input id="cPhone" name="customerPhone" required minlength="7" maxlength="24" placeholder="+20 100 000 0000" />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="cEmail">Email Address</label>
+            <input id="cEmail" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="checkout-row-2">
+            <div class="auth-field">
+              <label for="cGov">Governorate / Zone</label>
+              <select id="cGov" name="governorate" class="sort-select" required></select>
+            </div>
+            <div class="auth-field">
+              <label for="cCity">City</label>
+              <input id="cCity" name="city" required placeholder="New Cairo" />
+            </div>
+          </div>
+
+          <div class="checkout-row-2">
+            <div class="auth-field">
+              <label for="cDistrict">District</label>
+              <input id="cDistrict" name="district" required placeholder="5th Settlement" />
+            </div>
+            <div class="auth-field">
+              <label for="cStreet">Street Address</label>
+              <input id="cStreet" name="street" required placeholder="90th Street" />
+            </div>
+          </div>
+
+          <div class="checkout-row-2">
+            <div class="auth-field">
+              <label for="cBuilding">Building No.</label>
+              <input id="cBuilding" name="building" required placeholder="14" />
+            </div>
+            <div class="auth-field">
+              <label for="cApt">Apartment (Optional)</label>
+              <input id="cApt" name="apartment" placeholder="Apt 4B" />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="cInstr">Delivery Instructions (Optional)</label>
+            <input id="cInstr" name="instructions" placeholder="Call on arrival" />
+          </div>
+
+          <div class="auth-field">
+            <label for="cPayment">Payment Method</label>
+            <select id="cPayment" name="paymentMethod" class="sort-select">
+              <option value="COD">Cash on Delivery (COD)</option>
+              <option value="VISA">Visa (Paymob Gateway)</option>
+              <option value="MASTERCARD">Mastercard (Paymob Gateway)</option>
+              <option value="LOCAL_WALLET">Local Mobile Wallet</option>
+            </select>
+          </div>
+
+          <div class="checkout-coupon-row">
+            <input id="cCoupon" name="couponCode" placeholder="Promo code (e.g. STRIPES15, SAVE20, FREESHIP)" />
+            <button type="button" class="btn btn-dark" id="applyCouponBtn">APPLY</button>
+          </div>
+
+          <div id="loyaltyBox"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">PLACE SECURE ORDER</button>
+        </form>
+      </section>
+
+      <aside class="checkout-summary-card">
+        <h2>ORDER SUMMARY</h2>
+        <div id="checkoutItems">Loading bag...</div>
+        <div class="checkout-totals" id="checkoutTotals"></div>
+
+        <hr class="checkout-divider" />
+        <h3>TRACK AN EXISTING ORDER</h3>
+        <form id="trackForm" class="checkout-coupon-row">
+          <input id="trackOrderInput" placeholder="e.g. ADI-2026-0001" required />
+          <button type="submit" class="btn btn-dark">TRACK</button>
+        </form>
+        <div id="trackResult"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

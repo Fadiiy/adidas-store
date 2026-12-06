@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: adidas-store-fullstack
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run prisma:generate
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: ENFORCE_HTTPS
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: ADMIN_SEED_EMAIL
+        value: admin@adidas-store.local
+      - key: ADMIN_SEED_PASSWORD
+        generateValue: true
+      - key: CUSTOMER_SEED_EMAIL
+        value: runner@adidas-store.local
+      - key: CUSTOMER_SEED_PASSWORD
+        generateValue: true

@@ -1,0 +1,22 @@
+# Environment secrets — NEVER commit to version control
+.env
+.env.*
+!.env.example
+
+# Database files & runtime logs
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+logs/
+*.log
+
+# TLS private keys & certificates
+*.pem
+*.key
+*.crt
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db

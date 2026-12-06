@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADIDAS — Official Performance & Originals Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Intro Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-stripes">
+        <span class="stripe s1"></span>
+        <span class="stripe s2"></span>
+        <span class="stripe s3"></span>
+      </div>
+      <div class="preloader-wordmark">adidas</div>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>FREE EXPRESS SHIPPING FOR ADICLUB MEMBERS &nbsp;•&nbsp; NEW SEASON DROP LIVE NOW</p>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand-logo" aria-label="Adidas Home">
+        <svg class="adidas-svg" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="10,38 20,38 14,26 4,32" fill="currentColor" />
+          <polygon points="24,38 34,38 23,16 13,22" fill="currentColor" />
+          <polygon points="38,38 48,38 32,6 22,12" fill="currentColor" />
+        </svg>
+        <span class="brand-text">adidas</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#featured" class="nav-link" data-filter-jump="all">New Drops</a>
+        <a href="#featured" class="nav-link" data-filter-jump="running">Running</a>
+        <a href="#featured" class="nav-link" data-filter-jump="originals">Originals</a>
+        <a href="#featured" class="nav-link" data-filter-jump="apparel">Apparel</a>
+        <a href="#innovation" class="nav-link">Innovation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search sneakers, gear..." aria-label="Search products" />
+        </div>
+
+        <button class="icon-btn" id="accountBtn" aria-label="Account & Sign In">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </button>
+
+        <button class="icon-btn wishlist-nav-btn" id="wishlistNavBtn" aria-label="Saved items">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+
+        <button class="icon-btn cart-btn" id="openCartBtn" aria-label="Open shopping bag">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge badge-volt" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-stripes" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="eyebrow reveal-hero">
+            <span class="pulse-dot"></span>
+            NEW RELEASE &nbsp;//&nbsp; 2026 PERFORMANCE SERIES
+          </div>
+          <h1 class="hero-title">
+            <span class="line-wrap"><span class="line reveal-hero">ENGINEERED</span></span>
+            <span class="line-wrap"><span class="line reveal-hero accent-stroke">FOR PURE</span></span>
+            <span class="line-wrap"><span class="line reveal-hero text-volt">VELOCITY.</span></span>
+          </h1>
+          <p class="hero-subtitle reveal-hero">
+            Meet the next-generation <strong>Adizero &amp; Ultraboost</strong> lineup.
+            Carbon-infused propulsion, featherweight Lightstrike Pro foam, and iconic three-stripe heritage built for the streets and the track.
+          </p>
+
+          <div class="hero-ctas reveal-hero">
+            <a href="#featured" class="btn btn-primary magnetic">
+              <span>SHOP COLLECTION</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <button class="btn btn-outline magnetic" id="heroQuickShopBtn">
+              <span>QUICK ADD HERO SHOE — $220</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics reveal-hero">
+            <div class="metric">
+              <span class="metric-val">138g</span>
+              <span class="metric-label">Featherweight Build</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">+34%</span>
+              <span class="metric-label">Energy Return</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">4.9★</span>
+              <span class="metric-label">Athlete Rated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroParallax">
+          <div class="hero-ring ring-outer"></div>
+          <div class="hero-ring ring-inner"></div>
+          <div class="hero-shoe-stage">
+            <img src="assets/hero-shoe.jpg" alt="Adidas Adizero Evo Pro Sneaker" class="hero-shoe-img" id="heroShoeImg" />
+            <div class="hero-shoe-shadow"></div>
+          </div>
+
+          <div class="floating-spec spec-1">
+            <span class="spec-tag">LIGHTSTRIKE PRO</span>
+            <span class="spec-sub">Dual-density propulsion</span>
+          </div>
+          <div class="floating-spec spec-2">
+            <span class="spec-tag">ENERGYRODS 2.0</span>
+            <span class="spec-sub">Carbon-infused stiffness</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#featured" class="scroll-cue" aria-label="Scroll to collection">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- Infinite Kinetic Marquee -->
+    <section class="marquee-band" aria-label="Featured Collections Ticker">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>IMPOSSIBLE IS NOTHING</span>
+          <span class="dot">✦</span>
+          <span>THREE STRIPES HERITAGE</span>
+          <span class="dot">✦</span>
+          <span>ADIZERO PRO SERIES</span>
+          <span class="dot">✦</span>
+          <span>ULTRABOOST LIGHT</span>
+          <span class="dot">✦</span>
+          <span>SAMBA ORIGINALS</span>
+          <span class="dot">✦</span>
+          <span>IMPOSSIBLE IS NOTHING</span>
+          <span class="dot">✦</span>
+          <span>THREE STRIPES HERITAGE</span>
+          <span class="dot">✦</span>
+          <span>ADIZERO PRO SERIES</span>
+          <span class="dot">✦</span>
+          <span>ULTRABOOST LIGHT</span>
+          <span class="dot">✦</span>
+          <span>SAMBA ORIGINALS</span>
+          <span class="dot">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="catalog-section" id="featured">
+      <div class="section-container">
+        <div class="section-header scroll-reveal">
+          <div>
+            <span class="section-kicker">CURATED LINEUP</span>
+            <h2 class="section-title">TRENDING DROPS</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Product categories">
+              <button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-tab" data-category="running" role="tab" aria-selected="false">Running</button>
+              <button class="filter-tab" data-category="originals" role="tab" aria-selected="false">Originals</button>
+              <button class="filter-tab" data-category="apparel" role="tab" aria-selected="false">Apparel</button>
+            </div>
+
+            <select id="collectionSelect" class="sort-select" aria-label="Filter by collection">
+              <option value="">Collection: All</option>
+              <option value="new">New Arrivals</option>
+              <option value="bestsellers">Best Sellers</option>
+              <option value="discounted">On Sale</option>
+              <option value="featured">Featured</option>
+            </select>
+
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Products rendered dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovation & Tech Breakdown Section -->
+    <section class="innovation-section" id="innovation">
+      <div class="section-container">
+        <div class="section-header scroll-reveal">
+          <div>
+            <span class="section-kicker text-volt">PERFORMANCE LAB</span>
+            <h2 class="section-title text-white">BUILT TO BREAK RECORDS</h2>
+          </div>
+          <p class="section-desc">
+            Every millimeter is tuned in our Herzogenaurach biomechanics lab. Hover or tap any innovation pillar to inspect the engineering.
+          </p>
+        </div>
+
+        <div class="tech-grid">
+          <article class="tech-card scroll-reveal tech-delay-1">
+            <div class="tech-num">01</div>
+            <div class="tech-icon-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h3>BOOST™ ENERGY</h3>
+            <p>Thousands of expanded TPU capsules fuse together to deliver explosive energy return and cloud-soft comfort from kilometer one to forty-two.</p>
+            <div class="tech-bar"><span class="tech-bar-96"></span></div>
+          </article>
+
+          <article class="tech-card scroll-reveal tech-delay-2">
+            <div class="tech-num">02</div>
+            <div class="tech-icon-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3>ENERGYRODS 2.0</h3>
+            <p>Anatomically tuned carbon-infused rods mirror the metatarsal bones of the foot, snapping forward with every toe-off to shave seconds off your PR.</p>
+            <div class="tech-bar"><span class="tech-bar-92"></span></div>
+          </article>
+
+          <article class="tech-card scroll-reveal tech-delay-3">
+            <div class="tech-num">03</div>
+            <div class="tech-icon-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8" />
+                <path d="M3.6 15h16.8" />
+                <path d="M12 3a14 14 0 0 0 0 18" />
+                <path d="M12 3a14 14 0 0 1 0 18" />
+              </svg>
+            </div>
+            <h3>PRIMEKNIT+ UPPER</h3>
+            <p>Precision-engineered adaptive knit wraps your foot in a breathable, sock-like fit using 50% recycled ocean-bound yarns with zero excess waste.</p>
+            <div class="tech-bar"><span class="tech-bar-89"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Campaign Parallax Banner -->
+    <section class="editorial-section">
+      <div class="editorial-bg" id="editorialBg">
+        <img src="assets/editorial-banner.jpg" alt="Adidas Urban Night Running Campaign" />
+        <div class="editorial-overlay"></div>
+      </div>
+
+      <div class="section-container editorial-content">
+        <div class="editorial-copy scroll-reveal">
+          <span class="section-kicker text-volt">CITY NIGHT RUNNERS // FW26</span>
+          <h2 class="editorial-title">OWN THE CONCRETE.</h2>
+          <p>
+            From midnight tempo runs to everyday street culture. Join adiClub for exclusive early access to limited collaborations, member-only drops, and free express shipping.
+          </p>
+          <a href="#newsletter" class="btn btn-volt magnetic">
+            <span>JOIN ADICLUB FREE</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="editorial-stats scroll-reveal">
+          <div class="stat-box">
+            <span class="stat-number" data-count="75">0</span><span class="stat-suffix">+</span>
+            <span class="stat-caption">Years of Heritage</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" data-count="120">0</span><span class="stat-suffix">K</span>
+            <span class="stat-caption">Active Runners</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" data-count="100">0</span><span class="stat-suffix">%</span>
+            <span class="stat-caption">Authentic Gear</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter / adiClub CTA -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="section-container newsletter-inner scroll-reveal">
+        <div class="newsletter-text">
+          <h2>JOIN ADICLUB &amp; GET 15% OFF</h2>
+          <p>Unlock limited-edition sneaker drops, birthday rewards, and early access to seasonal sales.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
+          <button type="submit" class="btn btn-dark magnetic">SIGN UP</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="section-container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <svg class="adidas-svg" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="10,38 20,38 14,26 4,32" fill="currentColor" />
+            <polygon points="24,38 34,38 23,16 13,22" fill="currentColor" />
+            <polygon points="38,38 48,38 32,6 22,12" fill="currentColor" />
+          </svg>
+          <span class="brand-text">adidas</span>
+        </div>
+        <p>Through sport, we have the power to change lives. Crafted for athletes, creators, and originals worldwide.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODUCTS</h4>
+        <a href="#featured">Running Shoes</a>
+        <a href="#featured">Originals Classics</a>
+        <a href="#featured">Track Jackets</a>
+        <a href="#featured">New Arrivals</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <a href="#newsletter">Size Guide</a>
+        <a href="#newsletter">Shipping &amp; Returns</a>
+        <a href="#newsletter">Order Tracker</a>
+        <a href="#newsletter">adiClub Help</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="#innovation">Innovation Lab</a>
+        <a href="#innovation">Sustainability</a>
+        <a href="#top">Careers</a>
+        <a href="#top">Press</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 adidas Store Experience. Built with precision motion &amp; design.</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-backdrop" id="quickViewBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close quick view">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-image-wrap">
+          <span class="modal-tag" id="modalTag">NEW</span>
+          <img src="" alt="" id="modalImg" />
+        </div>
+        <div class="modal-details">
+          <span class="modal-cat" id="modalCategory">RUNNING</span>
+          <h3 id="modalTitle">Product Name</h3>
+          <div class="modal-price-row">
+            <span class="modal-price" id="modalPrice">$180</span>
+            <span class="modal-rating" id="modalRating">★ 4.9</span>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="size-selector">
+            <div class="size-header">
+              <span>SELECT SIZE</span>
+              <span class="size-guide-hint">True to size</span>
+            </div>
+            <div class="size-options" id="modalSizes"></div>
+          </div>
+
+          <button class="btn btn-dark btn-full magnetic" id="modalAddToCartBtn">
+            <span>ADD TO BAG</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+      <div class="cart-header">
+        <h3>YOUR BAG (<span id="drawerCount">0</span>)</h3>
+        <button class="modal-close" id="closeCartBtn" aria-label="Close shopping bag">&times;</button>
+      </div>
+
+      <div class="shipping-meter">
+        <p id="shippingMsg">Add <strong>$150</strong> more for FREE Express Shipping</p>
+        <div class="meter-track"><div class="meter-fill" id="shippingFill"></div></div>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <div class="cart-row muted">
+          <span>Estimated Shipping</span>
+          <span id="cartShipping">FREE</span>
+        </div>
+        <button class="btn btn-dark btn-full magnetic" id="checkoutBtn">
+          <span>CHECKOUT NOW</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Account / Auth / Orders / Admin Modal -->
+  <div class="modal-backdrop" id="accountBackdrop" aria-hidden="true">
+    <div class="modal-dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <button class="modal-close" id="closeAccountBtn" aria-label="Close account modal">&times;</button>
+      <div class="account-panel" id="accountPanel">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Product Comparison Bar & Modal -->
+  <div class="compare-bar" id="compareBar" aria-hidden="true">
+    <span id="compareBarText">0 products selected for comparison</span>
+    <div class="compare-bar-actions">
+      <button type="button" class="btn btn-volt" id="openCompareBtn">COMPARE NOW</button>
+      <button type="button" class="mini-btn" id="clearCompareBtn">CLEAR</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="compareBackdrop" aria-hidden="true">
+    <div class="modal-dialog account-dialog" role="dialog" aria-modal="true" aria-label="Product Comparison">
+      <button class="modal-close" id="closeCompareBtn" aria-label="Close comparison">&times;</button>
+      <div class="account-panel" id="comparePanel"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
