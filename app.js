@@ -87,6 +87,7 @@ const FALLBACK_PRODUCTS = [
 
 let PRODUCTS = [...FALLBACK_PRODUCTS];
 const IS_HTTP_ORIGIN = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+let HAS_LIVE_API = false;
 
 function getProductUrl(slugOrId) {
   const safe = encodeURIComponent(String(slugOrId || ''));
@@ -231,6 +232,7 @@ async function fetchProductsFromServer() {
     });
     const res = await apiRequest(`/api/products?${params.toString()}`);
     if (Array.isArray(res.products)) {
+      HAS_LIVE_API = true;
       PRODUCTS = res.products;
       if (state.category === 'all' && !state.search) {
         state.cart = loadSanitizedCart();
@@ -436,9 +438,13 @@ function animateCounter(el, target) {
    ========================================================================== */
 
 function getFilteredProducts() {
-  if (IS_HTTP_ORIGIN) return PRODUCTS;
+  if (HAS_LIVE_API) return PRODUCTS;
   let list = [...PRODUCTS];
   if (state.category !== 'all') list = list.filter((p) => p.category === state.category);
+  if (state.collection === 'new') list = list.filter((p) => p.tag === 'HERO DROP' || p.tag === 'LIMITED' || p.tag === 'NEW SEASON');
+  if (state.collection === 'bestsellers') list = list.filter((p) => p.tag === 'BESTSELLER' || p.tag === 'ICON');
+  if (state.collection === 'discounted') list = list.filter((p) => p.id === 'adizero-evo' || p.id === 'ultraboost-light' || p.id === 'firebird-jacket');
+  if (state.collection === 'featured') list = list.filter((p) => p.rating >= 4.8);
   if (state.search.trim()) {
     const q = state.search.toLowerCase();
     list = list.filter(
