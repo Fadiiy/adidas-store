@@ -66,7 +66,7 @@ for (const p of SEED_PRODUCTS) {
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="../product.js"></script>
+  <script src="../product.js?v=3"></script>
 </body>
 </html>
 `;
