@@ -698,9 +698,8 @@ async function toggleWishlist(id) {
       updateBadges(true, false);
       renderProducts();
       return;
-    } catch (err) {
-      showToast(err.message);
-      return;
+    } catch {
+      // Fall through to localStorage bag on static hosts (e.g. GitHub Pages)
     }
   }
 
@@ -785,9 +784,8 @@ async function addToCart(product, size) {
         showToast(`Added ${product.name} (${size}) to bag`);
         return;
       }
-    } catch (err) {
-      showToast(err.message);
-      return;
+    } catch {
+      // Fall through to localStorage bag on static hosts (e.g. GitHub Pages)
     }
   }
   const key = `${product.id}_${size}`;
@@ -835,9 +833,8 @@ async function updateQty(key, delta) {
       const res = await apiRequest(`/api/cart/items/${item.cartItemId}`, { method: 'PATCH', body: { qty: nextQty } });
       if (res.cart) syncCartFromServer(res.cart);
       return;
-    } catch (err) {
-      showToast(err.message);
-      return;
+    } catch {
+      // Fall through to localStorage bag on static hosts (e.g. GitHub Pages)
     }
   }
   item.qty = nextQty;
@@ -854,9 +851,8 @@ async function removeFromCart(key) {
       const res = await apiRequest(`/api/cart/items/${item.cartItemId}`, { method: 'DELETE' });
       if (res.cart) syncCartFromServer(res.cart);
       return;
-    } catch (err) {
-      showToast(err.message);
-      return;
+    } catch {
+      // Fall through to localStorage bag on static hosts (e.g. GitHub Pages)
     }
   }
   state.cart = state.cart.filter((i) => i.key !== key);

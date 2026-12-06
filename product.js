@@ -534,10 +534,10 @@ document.getElementById('pdpRoot').addEventListener('click', async (e) => {
         if (e.target.id === 'pdpBuyNowBtn') {
           window.location.href = `${ASSET_PREFIX}checkout.html`;
         }
-      } catch (err) {
-        showToast(err.message);
+        return;
+      } catch {
+        // Fall through to localStorage cart on static hosts (e.g. GitHub Pages)
       }
-      return;
     }
 
     // Offline localStorage bag fallback when opened via file://
@@ -644,6 +644,20 @@ async function initPdp() {
     saveRecentlyViewed(pdpState.product);
     renderPdp();
   } catch (err) {
+    // Graceful fallback on static hosts (e.g. GitHub Pages) where /api/* is unavailable
+    const offlineProd = loadOfflineProduct(slug);
+    if (offlineProd) {
+      pdpState.product = offlineProd;
+      document.title = `${offlineProd.name} | ${offlineProd.brand} Official Store`;
+      const firstInStock = offlineProd.variants.find((v) => v.inStock) || offlineProd.variants[0];
+      pdpState.selectedColor = firstInStock ? firstInStock.color : null;
+      pdpState.selectedSize = firstInStock ? firstInStock.size : null;
+      const localCart = JSON.parse(localStorage.getItem('adidas_cart') || '[]');
+      document.getElementById('pdpCartCount').textContent = localCart.reduce((s, i) => s + (i.qty || 0), 0);
+      saveRecentlyViewed(offlineProd);
+      renderPdp();
+      return;
+    }
     document.getElementById('pdpRoot').innerHTML = `<div class="empty-state"><h3>404 — ${escapeHtml(err.message)}</h3><p><a href="${ASSET_PREFIX}index.html">Return to store</a></p></div>`;
   }
 }

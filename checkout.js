@@ -1,6 +1,7 @@
 'use strict';
 
 const IS_HTTP = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+let USE_SERVER_API = IS_HTTP;
 
 const OFFLINE_ZONES = [
   { governorate: 'Cairo', zoneName: 'Greater Cairo Express', fee: 8, freeThreshold: 150, estimatedDays: '1-2 business days' },
@@ -125,7 +126,7 @@ document.getElementById('applyCouponBtn').addEventListener('click', async () => 
   const code = document.getElementById('cCoupon').value.trim().toUpperCase();
   if (!code) return;
 
-  if (!IS_HTTP) {
+  if (!USE_SERVER_API) {
     const subtotal = ckState.cart ? ckState.cart.subtotal : 0;
     if (code === 'STRIPES15') {
       ckState.appliedCoupon = { code, discount: Number((subtotal * 0.15).toFixed(2)), freeShipping: false };
@@ -182,7 +183,7 @@ document.getElementById('checkoutForm').addEventListener('submit', async (e) => 
     redeemLoyaltyPoints: Number(fd.get('redeemLoyaltyPoints') || 0),
   };
 
-  if (!IS_HTTP) {
+  if (!USE_SERVER_API) {
     const gov = payload.shippingAddress.governorate;
     const zone = ckState.zones.find((z) => z.governorate === gov) || ckState.zones[0];
     let shipping = zone && ckState.cart.subtotal >= zone.freeThreshold ? 0 : zone ? zone.fee : 12;
@@ -208,8 +209,14 @@ document.getElementById('checkoutForm').addEventListener('submit', async (e) => 
     const res = await api('/api/checkout', { method: 'POST', body: payload });
     renderOrderConfirmation(res.order);
     showToast(`Order ${res.order.orderNumber} placed!`);
-  } catch (err) {
-    showToast(err.message);
+  } catch {
+    USE_SERVER_API = false;
+    ckState.cart = loadOfflineCart();
+    ckState.zones = OFFLINE_ZONES;
+    govEl.innerHTML = ckState.zones
+      .map((z) => `<option value="${escapeHtml(z.governorate)}">${escapeHtml(z.governorate)} — $${Number(z.fee).toFixed(0)} (${escapeHtml(z.estimatedDays)})</option>`)
+      .join('');
+    renderSummary();
   }
 });
 
@@ -230,7 +237,7 @@ document.getElementById('trackForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const orderNumber = document.getElementById('trackOrderInput').value.trim();
   const resultEl = document.getElementById('trackResult');
-  if (!IS_HTTP) {
+  if (!USE_SERVER_API) {
     resultEl.innerHTML = `<div class="order-card"><p class="order-card-items">Open via <strong>http://127.0.0.1:3000/checkout.html</strong> for live server order tracking.</p></div>`;
     return;
   }
@@ -295,8 +302,14 @@ async function initCheckout() {
     }
 
     renderSummary();
-  } catch (err) {
-    showToast(err.message);
+  } catch {
+    USE_SERVER_API = false;
+    ckState.cart = loadOfflineCart();
+    ckState.zones = OFFLINE_ZONES;
+    govEl.innerHTML = ckState.zones
+      .map((z) => `<option value="${escapeHtml(z.governorate)}">${escapeHtml(z.governorate)} — $${Number(z.fee).toFixed(0)} (${escapeHtml(z.estimatedDays)})</option>`)
+      .join('');
+    renderSummary();
   }
 }
 
